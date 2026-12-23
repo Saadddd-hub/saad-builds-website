@@ -1,0 +1,10 @@
+CREATE TABLE leads (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL,
+  name TEXT NOT NULL,
+  contact TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  start TEXT NOT NULL,
+  message TEXT NOT NULL,
+  label TEXT NOT NULL CHECK (label IN ('HOT', 'BROWSING'))
+);

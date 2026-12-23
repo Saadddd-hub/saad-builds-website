@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Saad Builds leads</title>
+<link rel="icon" href="/sb-logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--k:#111;--o:#f47719;--w:#f5f5f5;--g:#b4b0ac}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.5 Archivo,"Segoe UI",Arial,sans-serif}
+header,main{max-width:1000px;margin:auto;padding:20px}
+header{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--o)}
+header img{height:36px;width:auto}
+h1{font-size:24px;font-weight:800;font-stretch:118%;margin:0;flex:1}
+button{font:700 16px Archivo,Arial,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:#2b2b2b;color:var(--w);cursor:pointer}
+button[aria-pressed=true],.go{background:var(--o);color:var(--k)}
+:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+#login{max-width:360px;margin:12vh auto;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600}
+input{font:16px Arial,sans-serif;min-height:48px;padding:0 12px;border:2px solid #6b6764;border-radius:4px;background:#1d1d1d;color:var(--w);width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#list li{background:#1f1f1f;border-radius:8px;padding:18px 20px;display:grid;gap:8px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.top b{font-size:20px}.top time{margin-left:auto;color:var(--g);font-size:15px}
+.tag{font-weight:800;font-size:14px;padding:3px 10px;border-radius:4px;background:#45423f}
+.HOT{background:var(--o);color:var(--k)}
+.meta{color:var(--g);font-size:15px}
+.say{white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:var(--w);overflow-wrap:anywhere}
+#note{color:var(--g)}
+</style>
+</head>
+<body>
+<header><img src="/sb-logo.png" alt="" width="360" height="216"><h1>Leads</h1><button id="out" hidden>Log out</button></header>
+<main>
+  <form id="login" hidden>
+    <label>Password<input id="pass" type="password" autocomplete="current-password" required></label>
+    <button class="go">Log in</button>
+    <p id="err" role="alert"></p>
+  </form>
+  <section id="panel" hidden>
+    <div class="bar" id="bar"></div>
+    <ul id="list"></ul>
+  </section>
+  <p id="note" role="status">Loading...</p>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  let leads = [], filter = "ALL";
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
+  const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+
+  function contact(value) {
+    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), phone = /^\+?[\d\s()-]{7,}$/.test(value);
+    if (!email && !phone) return el("span", "", value);
+    const a = el("a", "", value);
+    a.href = email ? "mailto:" + encodeURIComponent(value) : "tel:" + value.replace(/[^\d+]/g, "");
+    return a;
+  }
+
+  function draw() {
+    $("bar").replaceChildren(...[["ALL", "All"], ["HOT", "Hot"], ["BROWSING", "Browsing"]].map(([key, name]) => {
+      const n = key === "ALL" ? leads.length : leads.filter((l) => l.label === key).length;
+      const b = el("button", "", `${name} (${n})`);
+      b.setAttribute("aria-pressed", key === filter);
+      b.onclick = () => { filter = key; draw(); };
+      return b;
+    }), Object.assign(el("button", "", "Refresh"), { onclick: load }));
+    const shown = leads.filter((l) => filter === "ALL" || l.label === filter);
+    $("list").replaceChildren(...shown.map((l) => {
+      const li = document.createElement("li"), top = el("div", "top", "");
+      const when = el("time", "", new Date(l.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }));
+      when.dateTime = l.created_at;
+      top.append(el("b", "", l.name), el("span", "tag " + l.label, l.label === "HOT" ? "Hot" : "Browsing"), when);
+      const reach = document.createElement("div");
+      reach.append(contact(l.contact));
+      li.append(top, reach, el("div", "meta", `${l.kind}. Start: ${l.start.toLowerCase()}`), el("div", "say", l.message));
+      return li;
+    }));
+    $("note").textContent = shown.length ? "" : "No leads here yet.";
+  }
+
+  function view(inside) { $("login").hidden = inside; $("panel").hidden = $("out").hidden = !inside; }
+
+  async function load() {
+    try {
+      const r = await fetch("/api/leads");
+      if (r.status === 401) { leads = []; $("list").replaceChildren(); view(false); $("note").textContent = ""; $("pass").focus(); return; }
+      if (!r.ok) throw 0;
+      leads = (await r.json()).leads;
+      view(true); draw();
+    } catch { $("note").textContent = "Couldn't load the leads. Refresh the page to try again."; }
+  }
+
+  $("login").onsubmit = async (e) => {
+    e.preventDefault(); $("err").textContent = "";
+    try {
+      const r = await post("/api/login", { password: $("pass").value });
+      if (!r.ok) { $("err").textContent = (await r.json()).error; return; }
+      $("pass").value = ""; load();
+    } catch { $("err").textContent = "Couldn't connect. Try again."; }
+  };
+  $("out").onclick = async () => { await post("/api/logout"); load(); };
+  load();
+}
+</script>
+</body>
+</html>

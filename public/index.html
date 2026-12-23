@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saad Builds</title>
+<meta name="claude:search" content="Developer portfolio site for Saad Builds, one page in charcoal, orange and white. Visitors read two project case studies, NexTalk (an AI voice agent, with two example calls to switch between) and AutoML Engine (with a real model leaderboard), then meet the developer and fill in a contact form that shares their details and prepares an Instagram message. Also known as a personal website or work showcase.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--k:#111;--o:#f47719;--w:#f5f5f5;--g:#b4b0ac;--line:#ffffff2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--k);color:var(--w);font:17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+h1,h2{font-weight:800;font-stretch:118%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,64px)}h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.band{padding:clamp(56px,8vw,104px) max(5vw,20px)}
+.in{max-width:1200px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:700;text-decoration:none;border-radius:4px;background:var(--o);color:var(--k)}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.state{font-size:15px;font-weight:600}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{min-height:min(100svh,860px);display:flex;flex-direction:column}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:16px max(5vw,20px)}
+nav b{display:flex;align-items:center;gap:12px;font-stretch:125%;font-weight:800;font-size:18px}
+nav img{height:38px;width:auto}
+nav div{display:flex;gap:22px}
+nav div a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:16px}
+nav div a:hover{color:var(--o)}
+.say{padding:clamp(24px,5vw,64px) max(5vw,20px) 28px}
+.say p{max-width:54ch;margin:20px 0 26px;font-size:19px;color:#dedbd8}
+.pic{flex:1;min-height:270px;position:relative}
+#wave{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wave .v{transform-box:fill-box;transform-origin:center;animation:talk 1.7s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scaleY(.62)}}
+.cap{display:flex;justify-content:space-between;gap:20px;padding:12px max(5vw,20px) 16px;font-size:15px;font-weight:600;background:var(--o);color:var(--k)}
+.cap span:last-child{text-align:right}
+</style>
+<header class="hero">
+  <nav aria-label="Main"><b><img src="sb-logo.png" alt="" width="360" height="216">SAAD BUILDS</b><div><a href="#nextalk">NexTalk</a><a href="#automl">AutoML</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+  <div class="say">
+    <h1>I build software that does a real job.</h1>
+    <p>I'm Saad, a full-stack developer working with React, Node.js and Python. I make AI and automation tools, and I share how each one gets built.</p>
+    <div class="row"><a class="btn" href="#nextalk">See the projects</a><a class="btn alt" href="#contact">Work with me</a></div>
+  </div>
+  <div class="pic"><svg id="wave" role="img" aria-label="A voice waveform on the left settles into a ranked bar chart on the right"></svg></div>
+  <div class="cap"><span>A caller's voice, for NexTalk</span><span>Models in ranked order, for AutoML</span></div>
+</header>
+<script>
+{
+  const s=document.getElementById('wave');
+  const draw=()=>{
+    const w=s.clientWidth,h=s.clientHeight,n=w<620?36:76,g=w/n;let o='';
+    for(let i=0;i<n;i++){
+      const t=i/(n-1),m=Math.min(1,Math.max(0,(t-.46)/.14));
+      const wave=(.16+.8*Math.abs(Math.sin(i*1.93)*Math.cos(i*.61+.4)))*Math.sin(Math.PI*Math.min(1,t/.62+.06));
+      const rank=.95-.8*Math.pow(Math.max(0,(t-.55)/.45),.75);
+      const a=(wave*(1-m)+rank*m)*h*.92,y=(h-a)/2*(1-m)+(h-a)*m;
+      o+=`<rect class="${m<.05?'v':''}" style="animation-delay:-${(i*.37%1.7).toFixed(2)}s" x="${i*g+g*.16}" y="${y}" width="${g*.68}" height="${Math.max(a,3)}" rx="${m<.5?g*.3:0}" fill="${m>=1?'#f47719':'#f5f5f5'}"/>`;
+    }
+    s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=o;
+  };
+  const waveRo=new ResizeObserver(draw);waveRo.observe(s);
+}
+</script>
+
+<style>
+.nt{background:var(--w);color:var(--k)}
+.nt .lead{font-size:19px;margin-top:18px;max-width:58ch}
+.nt .state{display:inline-block;background:var(--k);color:var(--w);padding:5px 12px;border-radius:4px;margin-bottom:18px}
+.does{list-style:none;display:grid;gap:18px;align-content:start}
+.does li{border-top:2px solid var(--k);padding-top:12px}
+.does p{color:#4a4744}
+.call{margin-top:clamp(36px,5vw,64px);background:var(--k);color:var(--w);border-radius:10px;padding:clamp(18px,3vw,36px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.top button{font:600 16px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:#2b2b2b;color:var(--w);cursor:pointer}
+.top button[aria-pressed=true]{background:var(--o);color:var(--k)}
+.talk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+#lines{list-style:none;display:grid;gap:10px}
+#lines li{max-width:88%;padding:10px 14px;border-radius:10px;background:#2b2b2b}
+#lines li.c{justify-self:end;background:var(--w);color:var(--k)}
+#lines small{display:block;font-size:14px;opacity:.75}
+.card{border-radius:8px;padding:22px;background:var(--o);color:var(--k)}
+.card.cool{background:#3a3836;color:var(--w)}
+.card strong{display:block;font-size:38px;font-weight:800;font-stretch:118%;line-height:1.05;margin:2px 0 16px}
+.card dt{font-size:14px;font-weight:600}.card dd{margin-bottom:10px}
+.note{font-size:15px;color:var(--g);margin-top:20px}
+@media(max-width:760px){.talk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band nt" id="nextalk"><div class="in">
+  <div class="two">
+    <div>
+      <span class="state">In progress, being rebuilt in public</span>
+      <h2>NexTalk answers the call when you can't</h2>
+      <p class="lead">Small businesses lose customers when nobody picks up. NexTalk is a voice agent that answers, replies from the business's own information, and tells the team which callers are ready to buy.</p>
+    </div>
+    <ol class="does">
+      <li><h3>Listens</h3><p>Turns the caller's speech into text.</p></li>
+      <li><h3>Looks it up</h3><p>Finds the answer in the business's services, prices and hours (retrieval, or RAG).</p></li>
+      <li><h3>Asks what sales would ask</h3><p>Need, budget and timeline, then replies out loud.</p></li>
+      <li><h3>Sorts the lead</h3><p>Hot or browsing, with the reason, in a leads list.</p></li>
+    </ol>
+  </div>
+  <div class="call">
+    <div class="top"><h3>How a call should go</h3><div class="row"><button id="b0" aria-pressed="true">Ready to buy</button><button id="b1" aria-pressed="false">Just browsing</button></div></div>
+    <div class="talk"><ol id="lines"></ol><div class="card" id="card" aria-live="polite"></div></div>
+    <p class="note">Scripted example with a made-up dental clinic, not a recording. Planned stack: React, TypeScript, Cloudflare Workers.</p>
+  </div>
+</div></section>
+
+<style>
+.am .lead{font-size:19px;margin:18px 0 26px;max-width:58ch;color:#dedbd8}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(40px,5vw,64px) 0 0}
+.steps li{border-top:3px solid var(--o);padding-top:14px}
+.steps p{color:var(--g);font-size:16px;margin-top:4px}
+.res h3{font-size:22px}
+.res>p{color:var(--g);font-size:16px;margin:6px 0 18px}
+.m{display:grid;grid-template-columns:minmax(0,148px) minmax(0,1fr) 52px;gap:14px;align-items:center;min-height:42px;font-weight:600;font-size:16px}
+.m i{height:2px;background:#4a4744;position:relative;margin-right:8px}
+.m i::after{content:"";position:absolute;left:var(--x);top:-7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--w)}
+.m b{text-align:right;font-variant-numeric:tabular-nums}
+.m.win{color:var(--o)}.m.win i::after{background:var(--o);width:24px;height:24px;top:-11px;margin-left:-12px}
+.ax{font-size:14px;color:var(--g);font-weight:400;min-height:24px}
+.ax span:nth-child(2){display:flex;justify-content:space-between;margin-right:8px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.m{grid-template-columns:minmax(0,116px) minmax(0,1fr) 48px;gap:10px;font-size:15px}}
+</style>
+<section class="band am" id="automl"><div class="in">
+  <div class="two">
+    <div>
+      <h2>AutoML Engine picks the best model for your data</h2>
+      <p class="lead">Comparing machine learning models by hand means writing the same training code again and again. Here you upload a CSV, and the app trains up to seven models, ranks them and saves the winner.</p>
+      <div class="row"><a class="btn" href="https://github.com/Saadddd-hub/automl-ml-engine">Engine code</a><a class="btn alt" href="https://github.com/Saadddd-hub/AutoML-Frontend">Frontend code</a></div>
+      <p class="note">Built with Python, FastAPI, scikit-learn, XGBoost and Next.js.</p>
+    </div>
+    <div class="res">
+      <h3>Logistic Regression won this run</h3>
+      <p>Real output on the public Wine dataset: 178 rows, 13 features, 3 classes.</p>
+      <div id="board"></div>
+      <div class="m ax"><span></span><span><span>0.90</span><span>1.00</span></span><span></span></div>
+      <p class="note">Score is the average of test F1 and 5-fold cross-validation F1. One run on a small, easy dataset, so expect lower scores on messy data.</p>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><h3>Finds the target</h3><p>Guesses which column you want to predict.</p></li>
+    <li><h3>Picks the task</h3><p>Classification for categories, regression for numbers.</p></li>
+    <li><h3>Cleans the data</h3><p>Fills gaps, scales numbers, encodes text columns.</p></li>
+    <li><h3>Trains and ranks</h3><p>Random Forest and XGBoost also get a tuning search.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.me{background:var(--w);color:var(--k)}
+.me .two{align-items:center}
+.me img{display:block;width:100%;height:auto;border-radius:10px}
+.me p{font-size:19px;max-width:50ch;margin-top:18px}
+</style>
+<section class="band me" id="about"><div class="in two">
+  <img src="saad.jpg" width="1200" height="1200" loading="lazy" alt="Saad in a black Saad Builds hoodie, in a dark studio with orange lighting">
+  <div>
+    <h2>Hi, I'm Saad</h2>
+    <p>I'm a full-stack developer from India, building with WEM Studios. I build AI and automation tools, and I share what worked and what broke along the way.</p>
+    <p>When I'm not coding, I'm usually out on my motorcycle.</p>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--o);color:var(--k)}
+.end p{font-size:19px;max-width:52ch;margin:18px 0 26px}
+.end .btn{background:var(--k);color:var(--w)}.end .btn.alt{background:none;color:var(--k)}
+.end a:focus-visible{outline-color:var(--k)}
+.links{list-style:none}
+.links a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:16px 0;border-top:2px solid var(--k);text-decoration:none;font-weight:700;font-size:20px}
+.links li:last-child a{border-bottom:2px solid var(--k)}
+.links span{font-weight:500;font-size:16px}
+.links a:hover{text-decoration:underline}
+footer{padding:clamp(32px,5vw,56px) max(5vw,20px);display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;align-items:center}
+footer img{height:64px;width:auto}
+footer b{flex:1 1 300px;font-size:clamp(24px,4vw,40px);font-weight:800;font-stretch:125%;line-height:1.1}
+footer span{color:var(--g);font-size:15px}
+.end .links{margin-top:36px}
+form{background:var(--k);color:var(--w);border-radius:10px;padding:clamp(20px,3vw,36px);display:grid;gap:16px;align-content:start}
+form h3{font-size:24px}
+label{display:grid;gap:6px;font-weight:600;font-size:16px}
+input,select,textarea{font:500 16px Archivo,Arial,sans-serif;width:100%;min-height:48px;padding:11px 12px;border:2px solid #6b6764;border-radius:4px;background:#1d1d1d;color:var(--w)}
+.hp{position:absolute;left:-9999px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--o)}
+.end form .btn{border:0;background:var(--o);color:var(--k);font:700 17px Archivo,Arial,sans-serif;justify-content:center;cursor:pointer}
+.end form :focus-visible{outline-color:var(--w)}
+form .note{margin:0;max-width:none;font-size:15px}
+#done{display:grid;gap:12px;border-top:2px solid var(--o);padding-top:16px}#done[hidden]{display:none}
+.end #done p{margin:0;font-size:16px;max-width:none}
+#msg{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Archivo,Arial,sans-serif;background:#2b2b2b;padding:14px;border-radius:4px;user-select:all}
+</style>
+<section class="band end" id="contact"><div class="in two">
+  <div>
+    <h2>Have a process that eats your team's time?</h2>
+    <p>Tell me about it and I'll say honestly whether it's worth automating. Client projects run through WEM Studios.</p>
+    <div class="row"><a class="btn" href="https://wemstudios.in/">Start a project at WEM Studios</a></div>
+  <ul class="links">
+    <li><a href="https://www.instagram.com/saaddd.builds/">Instagram <span>@saaddd.builds, DM "PROJECT"</span></a></li>
+    <li><a href="https://www.youtube.com/@saaddd.builds">YouTube <span>@saaddd.builds</span></a></li>
+    <li><a href="https://github.com/Saadddd-hub">GitHub <span>Saadddd-hub</span></a></li>
+  </ul>
+  </div>
+  <form id="ask">
+    <h3>Tell me what you need</h3>
+    <label>Your name<input id="who" autocomplete="name" required maxlength="80"></label>
+    <label>Email or phone, so I can reply<input id="reach" required maxlength="120"></label>
+    <label>What do you need?<select id="kind"><option>AI voice agent</option><option>Automation</option><option>Web app</option><option>Something else</option></select></label>
+    <label>When do you want to start?<select id="start" required><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>Just exploring</option></select></label>
+    <label>What takes up your team's time?<textarea id="need" required maxlength="700"></textarea></label>
+    <label class="hp" aria-hidden="true">Leave this empty<input id="website" tabindex="-1" autocomplete="off"></label>
+    <button class="btn">Write my message</button>
+    <p class="note">This shares your details with me so I can reply, and prepares a message you can send on Instagram.</p>
+    <div id="done" role="status" hidden><p id="saved"></p><p id="said"></p><p id="msg"></p><a class="btn" href="https://ig.me/m/saaddd.builds">Open Instagram chat</a></div>
+  </form>
+</div></section>
+<footer><img src="sb-logo.png" alt="Saad Builds logo" width="360" height="216"><b>BUILD. SOLVE. SHIP.</b><span>Saad Shaikh, Saad Builds, 2026</span></footer>
+
+<script>
+{
+  const $=i=>document.getElementById(i);
+  const calls=[
+   {l:[['c','Hi, do you do teeth whitening? How much is it?'],['a','Yes, we do. A session is 6,000 rupees and takes about an hour.','Found in the price list'],['c','Good. I have a wedding next week.'],['a','Congratulations! Is 6,000 fine for you, and would Saturday morning work?','Checks budget and timeline'],['c','Yes, Saturday is perfect.'],['a','Great. The team will call you to confirm the time.']],
+    k:'Hot',d:[['Need','Teeth whitening'],['Budget','6,000 rupees is fine'],['Timeline','This Saturday'],['Why','Agreed to the price and a day']]},
+   {l:[['c','Hello, are you open on Sundays?'],['a','We are closed on Sundays. We open Monday to Saturday, 10 to 7.','Found in the opening hours'],['c','Okay. And what do braces cost?'],['a','They start at 35,000 rupees. Are you hoping to start soon?','Checks timeline'],['c','Not now, I am only comparing prices.'],['a','No problem. Call any time if you have more questions.']],
+    k:'Browsing',d:[['Need','Braces, price check'],['Budget','Not shared'],['Timeline','None yet'],['Why','Only comparing prices']]}];
+  const show=n=>{const c=calls[n];
+    $('lines').innerHTML=c.l.map(([w,t,s])=>`<li class="${w}"><small>${w=='c'?'Caller':'NexTalk'}${s?', '+s.toLowerCase():''}</small>${t}</li>`).join('');
+    $('card').className='card'+(n?' cool':'');
+    $('card').innerHTML=`Lead for the team<strong>${c.k}</strong><dl>${c.d.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+    [0,1].forEach(i=>$('b'+i).setAttribute('aria-pressed',i==n));};
+  [0,1].forEach(i=>$('b'+i).addEventListener('click',()=>show(i)));show(0);
+  let last='';
+  $('ask').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const v=i=>$(i).value.trim(),t=`PROJECT\nName: ${v('who')}\nContact: ${v('reach')}\nNeed: ${v('kind')}\nStart: ${v('start')}\n\n${v('need')}`;
+    let ok=1;try{await navigator.clipboard.writeText(t)}catch{ok=0}
+    $('msg').textContent=t;
+    $('said').textContent=ok?'Copied. Open the chat, paste it and press send.':'Select and copy this message, then paste it in the chat.';
+    $('done').hidden=false;
+    if(t===last)return;
+    $('saved').textContent='Sending your details...';
+    try{
+      const q=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('who'),contact:v('reach'),kind:v('kind'),start:v('start'),message:v('need'),website:v('website')})});
+      if(!q.ok)throw 0;
+      last=t;$('saved').textContent='I have your details and will get back to you.';
+    }catch{$('saved').textContent="Your details couldn't be sent from here, so please send this message on Instagram."}
+  });
+  /* pipeline output, 24 Dec 2026, numpy seed 42 */
+  const board=[['Logistic Regression',.9945],['SVM',.9917],['Random Forest',.9859],['Naive Bayes',.9830],['XGBoost',.9611],['KNN',.9490]];
+  $('board').innerHTML=board.map(([n,v],i)=>`<div class="m${i?'':' win'}"><span>${n}</span><i style="--x:${(v-.9)*1000}%"></i><b>${v.toFixed(3)}</b></div>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
